@@ -1351,3 +1351,343 @@ button {
     filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.4));
 
 }
+
+
+/*  */
+
+/* ==================================
+   AMYSA EMPIRE - COLLECTION SECTION
+================================== */
+
+.ae-collections {
+    padding: 65px 4%;
+    background: #f8f7fa;
+}
+
+/* SECTION HEADING */
+
+.ae-collections-heading {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.ae-collections-heading > span {
+    color: #9b6a12;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.ae-collections-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 4vw, 43px);
+    color: #210033;
+    margin: 9px 0;
+}
+
+.ae-collections-heading h2 span {
+    color: #9a52b5;
+}
+
+.ae-collections-heading p {
+    color: #777;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* GRID */
+
+.ae-collection-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+    max-width: 1450px;
+    margin: auto;
+}
+
+/* CARD */
+
+.ae-collection-card {
+    background: white;
+    border: 1px solid #eee8f2;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(36, 0, 52, .07);
+    transition: transform .35s ease, box-shadow .35s ease;
+    animation: aeCardAppear .7s ease both;
+}
+
+.ae-collection-card:nth-child(2) {
+    animation-delay: .1s;
+}
+
+.ae-collection-card:nth-child(3) {
+    animation-delay: .2s;
+}
+
+.ae-collection-card:nth-child(4) {
+    animation-delay: .3s;
+}
+
+.ae-collection-card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 15px 30px rgba(48, 0, 70, .16);
+}
+
+/* IMAGE AREA */
+
+.ae-collection-image {
+    height: 235px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #eee7f5, #f8f5fb);
+}
+
+.ae-collection-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .6s ease;
+}
+
+.ae-collection-card:hover .ae-collection-image img {
+    transform: scale(1.08);
+}
+
+/* IMAGE PLACEHOLDER */
+
+.ae-image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    color: #71318c;
+    background:
+        radial-gradient(circle at center, #fff 0%, transparent 65%),
+        linear-gradient(135deg, #eee6f5, #f8f5fb);
+}
+
+.ae-image-placeholder i {
+    font-size: 55px;
+    color: #79359a;
+    transition: transform .4s ease;
+}
+
+.ae-collection-card:hover .ae-image-placeholder i {
+    transform: scale(1.2) rotate(-8deg);
+}
+
+.ae-image-placeholder span {
+    font-size: 12px;
+    font-weight: 600;
+    color: #795f84;
+}
+
+/* NUMBER */
+
+.ae-collection-number {
+    position: absolute;
+    top: 13px;
+    left: 13px;
+    background: linear-gradient(135deg, #ffda48, #dca21b);
+    color: #240035;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 7px 12px;
+    border-radius: 20px;
+}
+
+/* CARD CONTENT */
+
+.ae-collection-info {
+    padding: 20px;
+}
+
+.ae-collection-label {
+    color: #a47a25;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.ae-collection-info h3 {
+    color: #21002f;
+    font-size: 21px;
+    font-weight: 800;
+    margin: 8px 0;
+}
+
+.ae-collection-info p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.7;
+    min-height: 44px;
+    margin: 0 0 18px;
+}
+
+/* EXPLORE BUTTON */
+
+.ae-explore-btn {
+    width: 100%;
+    min-height: 43px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    background: #20002f;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .3s ease;
+}
+
+.ae-explore-btn i {
+    color: #ffce36;
+    transition: transform .3s ease;
+}
+
+.ae-explore-btn:hover {
+    background: linear-gradient(100deg, #390052, #78199b);
+    box-shadow: 0 5px 14px #4d006533;
+}
+
+.ae-explore-btn:hover i {
+    transform: translateX(6px);
+}
+
+/* ANIMATION */
+
+@keyframes aeCardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+    .ae-collection-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .ae-collection-image {
+        height: 220px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .ae-collections {
+        padding: 42px 13px;
+    }
+
+    .ae-collections-heading {
+        margin-bottom: 25px;
+    }
+
+    .ae-collections-heading > span {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .ae-collection-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .ae-collection-image {
+        height: 145px;
+    }
+
+    .ae-collection-info {
+        padding: 12px;
+    }
+
+    .ae-collection-info h3 {
+        font-size: 16px;
+    }
+
+    .ae-collection-info p {
+        font-size: 11px;
+        min-height: 55px;
+    }
+
+    .ae-collection-label {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .ae-explore-btn {
+        font-size: 11px;
+        min-height: 39px;
+        gap: 7px;
+    }
+
+    .ae-image-placeholder i {
+        font-size: 38px;
+    }
+
+    .ae-image-placeholder span {
+        font-size: 9px;
+        text-align: center;
+    }
+}
+
+
+/* REAL PRODUCT PHOTOGRAPHS */
+
+.ae-collection-image {
+    height: 235px;
+    position: relative;
+    overflow: hidden;
+    background: #eee7f5;
+}
+
+.ae-collection-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform .65s ease;
+}
+
+.ae-collection-card:hover .ae-collection-image img {
+    transform: scale(1.08);
+}
+
+/* IMAGE NUMBER */
+
+.ae-collection-number {
+    position: absolute;
+    top: 13px;
+    left: 13px;
+    background: linear-gradient(135deg, #ffda48, #dca21b);
+    color: #240035;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 7px 12px;
+    border-radius: 20px;
+    z-index: 2;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .ae-collection-image {
+        height: 145px;
+    }
+}

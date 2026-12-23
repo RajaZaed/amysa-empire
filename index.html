@@ -1,15 +1,318 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Page Name | Client Name</title>
-  <link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Amysa Empire | Where People Purchase Goods</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- JavaScript -->
+    <script src="js/main.js" defer></script>
+
 </head>
+
 <body>
 
-  <h1>Page Name</h1>
+    <!-- TOP INFORMATION BAR -->
 
-  <script src="js/main.js"></script>
+    <div class="top-bar">
+
+        <div class="top-left">
+
+            <span>
+                <i class="fa-solid fa-truck-fast"></i>
+                Nationwide Delivery Across Pakistan
+            </span>
+
+            <span>
+                <i class="fa-solid fa-shield-halved"></i>
+                Secure Online Payment & Cash on Delivery
+            </span>
+
+            <span>
+                <i class="fa-solid fa-headset"></i>
+                24/7 Support
+            </span>
+
+        </div>
+
+        <div class="social-icons">
+
+            <a href="#"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+
+        </div>
+
+    </div>
+
+
+    <!-- MAIN HEADER -->
+
+    <header class="main-header">
+
+        <!-- LOGO -->
+
+        <a href="index.html" class="brand">
+
+            <img src="assets/logo.jpeg" alt="Amysa Empire Logo">
+
+            <div class="brand-text">
+
+                <h1>Amysa <span>Empire</span></h1>
+
+                <p>Where People Purchase Goods</p>
+
+            </div>
+
+        </a>
+
+
+        <!-- SEARCH BAR -->
+
+        <form class="search-box" id="searchForm">
+
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Search for products..."
+            >
+
+            <button type="submit" aria-label="Search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+
+        </form>
+
+
+        <!-- ACCOUNT AND CART -->
+
+        <div class="header-actions">
+
+            <a href="#" class="account-link">
+
+                <i class="fa-solid fa-user"></i>
+
+                <span>My Account</span>
+
+                <i class="fa-solid fa-chevron-down small-arrow"></i>
+
+            </a>
+
+
+            <a href="#" class="cart-link">
+
+                <div class="cart-icon">
+
+                    <i class="fa-solid fa-cart-shopping"></i>
+
+                    <span class="cart-count">0</span>
+
+                </div>
+
+                <span>Cart</span>
+
+            </a>
+
+        </div>
+
+
+        <!-- MOBILE THREE DOT TOGGLE -->
+
+        <button
+            class="mobile-toggle"
+            id="mobileToggle"
+            type="button"
+            aria-label="Open navigation"
+            aria-expanded="false"
+            aria-controls="navbar"
+        >
+
+            <i class="fa-solid fa-ellipsis-vertical"></i>
+
+        </button>
+
+    </header>
+
+
+    <!-- NAVIGATION BAR -->
+
+    <nav class="navbar" id="navbar">
+
+        <a href="#" class="category-button">
+
+            <i class="fa-solid fa-bars"></i>
+
+            <span>All Categories</span>
+
+            <i class="fa-solid fa-chevron-down"></i>
+
+        </a>
+
+
+        <div class="nav-links">
+
+            <a href="index.html" class="nav-link active">
+
+                <i class="fa-solid fa-house"></i>
+
+                Home
+
+            </a>
+
+
+            <a href="shop.html" class="nav-link">
+
+                <i class="fa-solid fa-store"></i>
+
+                Shop
+
+            </a>
+
+
+            <a href="about.html" class="nav-link">
+
+                <i class="fa-solid fa-circle-info"></i>
+
+                About Us
+
+            </a>
+
+        </div>
+
+    </nav>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Get HTML elements
+    const mobileToggle = document.getElementById("mobileToggle");
+    const navbar = document.getElementById("navbar");
+
+    // Check that elements exist
+    if (!mobileToggle || !navbar) {
+        console.error("Navbar elements not found!");
+        return;
+    }
+
+
+    // THREE DOT BUTTON
+    mobileToggle.addEventListener("click", function () {
+
+        // Open or close navbar
+        const isOpen = navbar.classList.toggle("is-open");
+
+        // Change button icon
+        mobileToggle.innerHTML = isOpen
+            ? '<i class="fa-solid fa-xmark"></i>'
+            : '<i class="fa-solid fa-ellipsis-vertical"></i>';
+
+        // Accessibility
+        mobileToggle.setAttribute("aria-expanded", isOpen);
+
+    });
+
+
+    // CLOSE MENU WHEN CLICKING OUTSIDE
+    document.addEventListener("click", function (event) {
+
+        if (
+            !navbar.contains(event.target) &&
+            !mobileToggle.contains(event.target)
+        ) {
+
+            closeMenu();
+
+        }
+
+    });
+
+
+    // CLOSE MENU FUNCTION
+    function closeMenu() {
+
+        navbar.classList.remove("is-open");
+
+        mobileToggle.innerHTML =
+            '<i class="fa-solid fa-ellipsis-vertical"></i>';
+
+        mobileToggle.setAttribute("aria-expanded", "false");
+
+    }
+
+
+    // CLOSE MENU AFTER CLICKING A NAVIGATION LINK
+    const links = document.querySelectorAll(".nav-link");
+
+    links.forEach(function (link) {
+
+        link.addEventListener("click", function () {
+
+            links.forEach(function (item) {
+                item.classList.remove("active");
+            });
+
+            link.classList.add("active");
+
+            closeMenu();
+
+        });
+
+    });
+
+
+    // CLOSE MENU WHEN SWITCHING TO DESKTOP
+    window.addEventListener("resize", function () {
+
+        if (window.innerWidth > 850) {
+            closeMenu();
+        }
+
+    });
+
+
+    // SEARCH FORM
+    const searchForm = document.getElementById("searchForm");
+    const searchInput = document.getElementById("searchInput");
+
+    if (searchForm && searchInput) {
+
+        searchForm.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            const searchValue = searchInput.value.trim();
+
+            if (searchValue !== "") {
+
+                window.location.href =
+                    "shop.html?search=" +
+                    encodeURIComponent(searchValue);
+
+            }
+
+        });
+
+    }
+
+});
+
+</script>
 </body>
 </html>

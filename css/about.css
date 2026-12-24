@@ -847,202 +847,476 @@ button {
 
 
 
-/* ================================
-   FOUNDER SECTION
-================================ */
+/* ==============================
+   MEET THE FOUNDERS
+============================== */
 
-.ae-about-founder {
-    padding: 100px 7%;
-    background: linear-gradient(135deg, #100020, #26004d, #18002f);
+.ae-founders-section {
+    padding: 90px 7%;
+    background: linear-gradient(
+        135deg,
+        #100020,
+        #26004d,
+        #18002f
+    );
     position: relative;
     overflow: hidden;
 }
 
-.ae-founder-container {
-    max-width: 1200px;
-    margin: auto;
-    display: grid;
-    grid-template-columns: 0.9fr 1.1fr;
-    align-items: center;
-    gap: 75px;
-}
+/* Heading */
 
-/* Founder Image */
-
-.ae-founder-image {
-    position: relative;
-    max-width: 430px;
-    width: 100%;
-    margin: auto;
-    padding: 12px;
-    border: 1px solid rgba(255, 202, 40, 0.5);
-    border-radius: 220px 220px 25px 25px;
-    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.4);
-}
-
-.ae-founder-image img {
-    display: block;
-    width: 100%;
-    height: 490px;
-    object-fit: cover;
-    object-position: center;
-    border-radius: 210px 210px 18px 18px;
-}
-
-.ae-founder-image-label {
-    position: absolute;
-    bottom: 30px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 75%;
-    padding: 15px;
+.ae-founders-heading {
     text-align: center;
-    background: rgba(16, 0, 32, 0.9);
-    border: 1px solid #ffca28;
-    border-radius: 10px;
-    backdrop-filter: blur(8px);
+    margin-bottom: 55px;
 }
 
-.ae-founder-image-label span {
-    display: block;
-    color: #ffe477;
-    font-size: 10px;
-    letter-spacing: 2px;
-}
-
-.ae-founder-image-label strong {
-    display: block;
-    color: #fff;
-    font-size: 15px;
-    letter-spacing: 1px;
-    margin-top: 5px;
-}
-
-/* Founder Text */
-
-.ae-founder-content {
-    color: #fff;
-}
-
-.ae-founder-tag {
-    display: inline-block;
+.ae-founders-heading span {
     color: #ffca28;
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 3px;
-    margin-bottom: 18px;
 }
 
-.ae-founder-content h2 {
+.ae-founders-heading h2 {
     color: #fff;
     font-family: 'Playfair Display', serif;
-    font-size: clamp(32px, 4vw, 48px);
-    line-height: 1.25;
-    margin: 0 0 22px;
+    font-size: 42px;
+    margin: 12px 0;
 }
 
-.ae-founder-content h2 span {
+.ae-founders-heading h2 strong {
     color: #ffca28;
 }
 
-.ae-founder-line {
-    width: 75px;
-    height: 3px;
-    background: #ffca28;
-    margin-bottom: 28px;
-    border-radius: 5px;
+.ae-founders-heading p {
+    color: #ddd0ec;
+    font-size: 15px;
 }
 
-.ae-founder-content p {
-    color: rgba(255, 255, 255, 0.8);
-    font-family: 'Poppins', sans-serif;
-    font-size: 14px;
-    line-height: 2;
-    margin-bottom: 18px;
+/* Cards container */
+
+.ae-founders-container {
+    max-width: 1050px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 35px;
 }
 
-.ae-founder-content .ae-founder-intro {
-    color: #fff;
-    font-size: 16px;
-    font-weight: 500;
+/* Individual card */
+
+.ae-founder-card {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 202, 40, 0.35);
+    border-radius: 18px;
+    overflow: hidden;
+    text-align: center;
+    transition: transform 0.35s ease,
+                border-color 0.35s ease,
+                box-shadow 0.35s ease;
 }
 
-/* Founder Signature */
-
-.ae-founder-signature {
-    margin-top: 32px;
-    padding-top: 22px;
-    border-top: 1px solid rgba(255, 202, 40, 0.3);
+.ae-founder-card:hover {
+    transform: translateY(-9px);
+    border-color: #ffca28;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
 }
 
-.ae-founder-signature span {
+/* Portrait */
+
+.ae-founder-photo {
+    height: 390px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        135deg,
+        #400078,
+        #100020
+    );
+}
+
+.ae-founder-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
     display: block;
-    color: #ffe477;
-    font-size: 13px;
-}
-
-.ae-founder-signature h3 {
-    color: #ffca28;
-    font-family: 'Playfair Display', serif;
-    font-size: 27px;
-    font-style: italic;
-    margin: 7px 0;
-}
-
-.ae-founder-signature small {
-    color: rgba(255, 255, 255, 0.7);
-    font-size: 12px;
-    letter-spacing: 1px;
-}
-
-/* Hover Animation */
-
-.ae-founder-image img {
     transition: transform 0.5s ease;
 }
 
-.ae-founder-image:hover img {
-    transform: scale(1.025);
+.ae-founder-card:hover .ae-founder-photo img {
+    transform: scale(1.04);
 }
 
-/* Mobile Responsive */
+/* Role label */
 
-@media (max-width: 768px) {
+.ae-founder-role {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #ffca28;
+    color: #100020;
+    padding: 9px 24px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
 
-    .ae-about-founder {
+/* Founder information */
+
+.ae-founder-info {
+    padding: 27px 25px 32px;
+}
+
+.ae-founder-info h3 {
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin: 0 0 7px;
+}
+
+.ae-founder-info span {
+    color: #ffca28;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ae-founder-info p {
+    color: #ded3eb;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-top: 17px;
+}
+
+/* Bottom statement */
+
+.ae-founders-footer {
+    text-align: center;
+    margin-top: 45px;
+}
+
+.ae-founders-footer p {
+    color: #ffca28;
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-style: italic;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 700px) {
+
+    .ae-founders-section {
         padding: 65px 6%;
     }
 
-    .ae-founder-container {
+    .ae-founders-heading h2 {
+        font-size: 32px;
+    }
+
+    .ae-founders-container {
         grid-template-columns: 1fr;
-        gap: 45px;
+        max-width: 420px;
+        gap: 28px;
     }
 
-    .ae-founder-image {
-        max-width: 310px;
-    }
-
-    .ae-founder-image img {
+    .ae-founder-photo {
         height: 370px;
     }
 
-    .ae-founder-content {
-        text-align: center;
+    .ae-founder-info {
+        padding: 23px 20px 27px;
     }
 
-    .ae-founder-line {
-        margin: 0 auto 25px;
+    .ae-founders-footer p {
+        font-size: 17px;
+    }
+}
+
+
+
+/* ==============================
+   MISSION & VISION
+============================== */
+
+.ae-mission-section {
+    padding: 85px 7%;
+    background: #f7f5fb;
+}
+
+.ae-mission-heading {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.ae-mission-heading span {
+    color: #8a5a00;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.ae-mission-heading h2 {
+    color: #100020;
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    margin: 12px 0;
+}
+
+.ae-mission-heading h2 strong {
+    color: #400078;
+}
+
+.ae-mission-heading p {
+    color: #666;
+    font-size: 14px;
+}
+
+.ae-mission-container {
+    max-width: 1050px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.ae-mission-card {
+    padding: 42px 35px;
+    text-align: center;
+    background: linear-gradient(
+        145deg,
+        #26004d,
+        #100020
+    );
+    border: 1px solid #ffca28;
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(38, 0, 77, 0.13);
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.ae-mission-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 35px rgba(38, 0, 77, 0.22);
+}
+
+.ae-mission-icon {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffca28;
+    color: #26004d;
+    border-radius: 50%;
+    font-size: 27px;
+}
+
+.ae-mission-card h3 {
+    color: #ffca28;
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    margin-bottom: 16px;
+}
+
+.ae-mission-card p {
+    color: #eee5f5;
+    font-size: 14px;
+    line-height: 1.9;
+    margin: 0;
+}
+
+@media (max-width: 700px) {
+
+    .ae-mission-section {
+        padding: 65px 6%;
     }
 
-    .ae-founder-content h2 {
-        font-size: 34px;
+    .ae-mission-heading h2 {
+        font-size: 32px;
     }
 
-    .ae-founder-content p {
-        font-size: 13px;
+    .ae-mission-container {
+        grid-template-columns: 1fr;
+        max-width: 430px;
     }
 
-    .ae-founder-signature {
-        text-align: center;
+    .ae-mission-card {
+        padding: 35px 25px;
+    }
+}
+
+
+
+/* ==============================
+   WHY CHOOSE AMYSA
+============================== */
+
+.ae-why-section {
+    padding: 48px 7%;
+    background: #100020;
+}
+
+.ae-why-heading {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.ae-why-heading span {
+    color: #ffca28;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.ae-why-heading h2 {
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    margin: 7px 0 0;
+}
+
+.ae-why-heading h2 strong {
+    color: #ffca28;
+}
+
+.ae-why-container {
+    max-width: 1050px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.ae-why-item {
+    text-align: center;
+    padding: 20px 12px;
+    border: 1px solid rgba(255, 202, 40, 0.3);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    transition: 0.3s ease;
+}
+
+.ae-why-item:hover {
+    border-color: #ffca28;
+    transform: translateY(-4px);
+}
+
+.ae-why-item i {
+    color: #ffca28;
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.ae-why-item h3 {
+    color: #fff;
+    font-size: 14px;
+    margin: 0 0 7px;
+}
+
+.ae-why-item p {
+    color: #cfc2dc;
+    font-size: 11px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+    .ae-why-section {
+        padding: 38px 6%;
+    }
+
+    .ae-why-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .ae-why-item {
+        padding: 17px 8px;
+    }
+}
+
+
+
+/* ==============================
+   ABOUT CONTACT SECTION
+============================== */
+
+.ae-about-contact {
+    padding: 35px 7%;
+    background: linear-gradient(110deg, #26004d, #100020);
+    border-top: 1px solid rgba(255, 202, 40, 0.35);
+}
+
+.ae-contact-content {
+    max-width: 1050px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.ae-contact-content span {
+    color: #ffca28;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.ae-contact-content h2 {
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    margin: 5px 0;
+}
+
+.ae-contact-content p {
+    color: #ddd0ec;
+    font-size: 12px;
+    margin: 0;
+}
+
+.ae-contact-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.ae-contact-actions a {
+    text-decoration: none;
+    padding: 11px 17px;
+    border-radius: 7px;
+    background: #ffca28;
+    color: #100020;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.3s ease;
+}
+
+.ae-contact-actions a:hover {
+    background: #ffe477;
+    transform: translateY(-3px);
+}
+
+.ae-contact-actions .ae-email-link {
+    background: transparent;
+    color: #fff;
+    border: 1px solid #ffca28;
+}
+
+@media (max-width: 650px) {
+    .ae-contact-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .ae-contact-actions {
+        width: 100%;
     }
 }

@@ -1,0 +1,370 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Us | Amysa Empire</title>
+
+    <!-- ONLY ABOUT PAGE CSS -->
+    <link rel="stylesheet" href="css/about.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- ABOUT PAGE JAVASCRIPT -->
+    <script src="js/about.js" defer></script>
+</head>
+
+<body>
+
+    <!-- TOP INFORMATION BAR -->
+    <div class="top-bar">
+
+        <div class="top-left">
+            <span>
+                <i class="fa-solid fa-truck-fast"></i>
+                Nationwide Delivery Across Pakistan
+            </span>
+
+            <span>
+                <i class="fa-solid fa-shield-halved"></i>
+                Secure Online Payment & Cash on Delivery
+            </span>
+
+            <span>
+                <i class="fa-solid fa-headset"></i>
+                24/7 Support
+            </span>
+        </div>
+
+        <div class="social-icons">
+            <a href="#"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+
+    </div>
+
+
+    <!-- MAIN HEADER -->
+    <header class="main-header">
+
+        <!-- LOGO -->
+        <a href="index.html" class="brand">
+
+            <img src="assets/Amysa Empire Shopping Badge.png" alt="Amysa Empire Logo">
+
+            <div class="brand-text">
+                <h1>Amysa <span>Empire</span></h1>
+                <p>Where People Purchase Goods</p>
+            </div>
+
+        </a>
+
+
+        <!-- SEARCH BAR -->
+        <form class="search-box" id="searchForm">
+
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Search for products..."
+            >
+
+            <button type="submit" aria-label="Search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+
+        </form>
+
+
+        <!-- ACCOUNT AND CART -->
+        <div class="header-actions">
+
+            <a href="#" class="account-link">
+                <i class="fa-solid fa-user"></i>
+                <span>My Account</span>
+                <i class="fa-solid fa-chevron-down small-arrow"></i>
+            </a>
+
+            <a href="#" class="cart-link">
+                <div class="cart-icon">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-count">0</span>
+                </div>
+                <span>Cart</span>
+            </a>
+
+        </div>
+
+
+        <!-- MOBILE TOGGLE -->
+        <button
+            class="mobile-toggle"
+            id="mobileToggle"
+            type="button"
+            aria-label="Open navigation"
+            aria-expanded="false"
+            aria-controls="navbar"
+        >
+            <i class="fa-solid fa-ellipsis-vertical"></i>
+        </button>
+
+    </header>
+
+
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar" id="navbar">
+
+        <a href="shop.html" class="category-button">
+            <i class="fa-solid fa-bars"></i>
+            <span>All Categories</span>
+            <i class="fa-solid fa-chevron-down"></i>
+        </a>
+
+        <div class="nav-links">
+
+            <a href="index.html" class="nav-link">
+                <i class="fa-solid fa-house"></i>
+                Home
+            </a>
+
+            <a href="shop.html" class="nav-link">
+                <i class="fa-solid fa-store"></i>
+                Shop
+            </a>
+
+            <a href="about.html" class="nav-link active">
+                <i class="fa-solid fa-circle-info"></i>
+                About Us
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ABOUT PAGE CONTENT GOES HERE -->
+    <main class="about-main">
+
+        <!-- We will build your About Us sections here -->
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="ae-footer">
+
+        <div class="ae-footer-main">
+
+            <!-- BRAND -->
+            <div class="ae-footer-brand">
+
+                <img src="assets/Amysa Empire Shopping Badge.png" alt="Amysa Empire Logo">
+
+                <h3>AMYSA <span>EMPIRE</span></h3>
+
+                <p>
+                    Discover a world of quality, style and convenience.
+                    Bringing you products you'll love, all in one place.
+                </p>
+
+                <div class="ae-footer-socials">
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+
+            </div>
+
+
+            <!-- QUICK LINKS -->
+            <div class="ae-footer-column">
+
+                <h4>Quick Links</h4>
+
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop All</a>
+                <a href="index.html#collections">Categories</a>
+                <a href="index.html#offers">Special Offers</a>
+                <a href="index.html#reviews">Customer Reviews</a>
+
+            </div>
+
+
+            <!-- CUSTOMER SERVICE -->
+            <div class="ae-footer-column">
+
+                <h4>Customer Service</h4>
+
+                <a href="about.html">About Us</a>
+                <a href="#">Contact Us</a>
+                <a href="index.html#faq">FAQs</a>
+                <a href="#">Shipping Policy</a>
+                <a href="#">Returns & Refunds</a>
+
+            </div>
+
+
+            <!-- CONTACT -->
+            <div class="ae-footer-column ae-footer-contact">
+
+                <h4>Get In Touch</h4>
+                <h4>Owner - Muhammad Muqeet</h4>
+
+                <p>
+                    <i class="fa-regular fa-envelope"></i>
+                    <a href="mailto:amysaempire@gmail.com">
+                        amysaempire@gmail.com
+                    </a>
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-phone"></i>
+                    <a href="tel:+923707986317">
+                        +923 707 986317/247 459637
+                    </a>
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Lahore City - Pakistan</span>
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- BOTTOM FOOTER -->
+        <div class="ae-footer-bottom">
+
+            <p>© 2026 <span>Amysa Empire</span>. All Rights Reserved.</p>
+
+            <div class="ae-footer-legal">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms & Conditions</a>
+            </div>
+
+            <div class="ae-footer-payment">
+                <i class="fa-brands fa-cc-visa"></i>
+                <i class="fa-brands fa-cc-mastercard"></i>
+                <i class="fa-solid fa-money-bill-wave"></i>
+            </div>
+
+        </div>
+
+    </footer>
+    <script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const mobileToggle = document.getElementById("mobileToggle");
+    const navbar = document.getElementById("navbar");
+
+    if (!mobileToggle || !navbar) return;
+
+
+    // OPEN / CLOSE MOBILE MENU
+    mobileToggle.addEventListener("click", function () {
+
+        const isOpen = navbar.classList.toggle("is-open");
+
+        mobileToggle.innerHTML = isOpen
+            ? '<i class="fa-solid fa-xmark"></i>'
+            : '<i class="fa-solid fa-ellipsis-vertical"></i>';
+
+        mobileToggle.setAttribute("aria-expanded", isOpen);
+
+    });
+
+
+    // CLOSE MENU FUNCTION
+    function closeMenu() {
+
+        navbar.classList.remove("is-open");
+
+        mobileToggle.innerHTML =
+            '<i class="fa-solid fa-ellipsis-vertical"></i>';
+
+        mobileToggle.setAttribute("aria-expanded", "false");
+
+    }
+
+
+    // CLICK OUTSIDE TO CLOSE
+    document.addEventListener("click", function (event) {
+
+        if (
+            !navbar.contains(event.target) &&
+            !mobileToggle.contains(event.target)
+        ) {
+            closeMenu();
+        }
+
+    });
+
+
+    // CLOSE AFTER CLICKING NAVIGATION LINKS
+    const links = document.querySelectorAll(".nav-link");
+
+    links.forEach(function (link) {
+
+        link.addEventListener("click", function () {
+            closeMenu();
+        });
+
+    });
+
+
+    // CLOSE WHEN SWITCHING TO DESKTOP
+    window.addEventListener("resize", function () {
+
+        if (window.innerWidth > 850) {
+            closeMenu();
+        }
+
+    });
+
+
+    // SEARCH FORM
+    const searchForm = document.getElementById("searchForm");
+    const searchInput = document.getElementById("searchInput");
+
+    if (searchForm && searchInput) {
+
+        searchForm.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            const searchValue = searchInput.value.trim();
+
+            if (searchValue !== "") {
+
+                window.location.href =
+                    "shop.html?search=" +
+                    encodeURIComponent(searchValue);
+
+            }
+
+        });
+
+    }
+
+});
+
+    </script>
+
+</body>
+</html>

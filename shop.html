@@ -237,13 +237,16 @@
 
     <div class="ae-product-grid">
 
+
+
+
         <!-- PRODUCT 1 -->
         <!-- PRODUCT 1: ZUNLI GOLDEN STYLE LIGHTER -->
 <div class="ae-product-card"
      data-id="zunli-golden-001"
      data-name="Zunli Golden Style Lighter"
      data-price="1770"
-     data-image="assets/products/zunli-golden-style-lighter.webp">
+     data-image="assets/first lighter image.jpeg">
 
     <div class="ae-product-image">
         <img
@@ -274,12 +277,17 @@
 
 </div>
 
+
+
+
+
+
 <!-- PRODUCT 2: HMD MINI LIGHTER -->
 <div class="ae-product-card"
      data-id="hmd-mini-001"
      data-name="HMD Mini Lighter Colorful"
      data-price="1799"
-     data-image="assets/products/hmd-mini-lighter.webp">
+     data-image="assets/L-2.jpeg">
 
     <div class="ae-product-image">
         <img
@@ -309,6 +317,44 @@
     </div>
 </div>
 
+<!-- product 3 -->
+
+<!-- PRODUCT 3: ZHONG YAN LIGHTER -->
+
+<div class="ae-product-card"
+     data-id="zhong-yan-001"
+     data-name="Zhong Yan Lighter"
+     data-price="1999"
+     data-image="assets/L-3.jpeg">
+
+    <div class="ae-product-image">
+        <img
+            src="assets/L-3.jpeg"
+            alt="Zhong Yan Lighter Pack of 25"
+            loading="lazy">
+    </div>
+
+    <div class="ae-product-info">
+
+        <span class="ae-product-category-name">LIGHTERS</span>
+
+        <h3>Zhong Yan Lighter</h3>
+
+        <p class="ae-product-description">
+            Pack of 25 pieces in multiple colours.
+            Premium style.
+        </p>
+
+        <p class="ae-product-price">Rs. 1,999</p>
+
+        <button class="ae-add-cart-btn" type="button">
+            <i class="fa-solid fa-cart-plus"></i>
+            Add to Cart
+        </button>
+
+    </div>
+
+</div>
 
 
 
@@ -711,14 +757,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const existing = cart.find(item => item.id === product.id);
 
-        if (existing) {
-            existing.quantity = (Number(existing.quantity) || 0) + 1;
-        } else {
-            cart.push({
-                ...product,
-                quantity: 1
-            });
-        }
+       if (existing) {
+    existing.quantity = (Number(existing.quantity) || 0) + 1;
+    existing.image = product.image;
+    existing.name = product.name;
+    existing.price = product.price;
+} else {
+    cart.push({
+        ...product,
+        quantity: 1
+    });
+}
 
         localStorage.setItem("amysaCart", JSON.stringify(cart));
 

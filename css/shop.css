@@ -1593,3 +1593,85 @@ html {
         font-size: 20px;
     }
 }
+/* COMPACT PRODUCT INFORMATION */
+
+.ae-product-info {
+    padding: 10px 12px;
+    gap: 0;
+}
+
+.ae-product-category-name {
+    font-size: 10px;
+    margin-bottom: 3px;
+}
+
+.ae-product-info h3 {
+    font-size: 14px;
+    line-height: 1.3;
+    margin: 3px 0;
+}
+
+.ae-product-description {
+    font-size: 11px;
+    line-height: 1.4;
+    margin: 4px 0;
+    min-height: auto;
+}
+
+.ae-product-price {
+    font-size: 15px;
+    margin: 5px 0 8px;
+}
+
+.ae-add-cart-btn {
+    padding: 9px 12px;
+    font-size: 12px;
+    margin-top: 2px;
+}
+
+/* INSTAGRAM SQUARE PRODUCT IMAGE */
+
+.ae-product-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    height: auto;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #fff;
+}
+
+.ae-product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* MOBILE ADJUSTMENTS */
+
+@media (max-width: 600px) {
+    .ae-product-info {
+        padding: 8px;
+    }
+
+    .ae-product-info h3 {
+        font-size: 12px;
+    }
+
+    .ae-product-description {
+        font-size: 10px;
+        line-height: 1.35;
+    }
+
+    .ae-product-price {
+        font-size: 13px;
+        margin: 4px 0 6px;
+    }
+
+    .ae-add-cart-btn {
+        padding: 8px;
+        font-size: 11px;
+    }
+}

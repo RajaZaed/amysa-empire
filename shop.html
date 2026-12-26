@@ -27,7 +27,7 @@
     <!-- ABOUT PAGE JAVASCRIPT -->
     <!-- <script src="js/about.js" defer></script> -->
 </head>
-
+<script src="js/cart-counter.js" defer></script>
 <body>
 
     <!-- TOP INFORMATION BAR -->
@@ -101,13 +101,13 @@
                 <i class="fa-solid fa-chevron-down small-arrow"></i>
             </a>
 
-            <a href="#" class="cart-link">
-                <div class="cart-icon">
-                    <i class="fa-solid fa-cart-shopping"></i>
-                    <span class="cart-count">0</span>
-                </div>
-                <span>Cart</span>
-            </a>
+           <a href="cart.html" class="cart-link">
+    <div class="cart-icon">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span class="cart-count">0</span>
+    </div>
+    <span>Cart</span>
+</a>
 
         </div>
 
@@ -158,13 +158,184 @@
     </nav>
 
 
-    <!-- ABOUT PAGE CONTENT GOES HERE -->
-  <main class="shop-main">
+   <main class="shop-main">
 
-    <!-- SHOP PAGE CONTENT GOES HERE -->
+    <section class="ae-shop-heading">
+        <h1>Our <span>Products</span></h1>
+        <p>Explore our collection and find what you're looking for.</p>
+    </section>
+
+    <!-- CATEGORY FILTERS WILL GO HERE -->
+
+    <!-- PRODUCTS WILL GO HERE -->
 
 </main>
 
+<!-- SHOP CATEGORY FILTERS -->
+
+<section class="ae-shop-categories">
+
+    <div class="ae-shop-category-list">
+
+        <a href="#all-products" class="ae-shop-category active">
+            <i class="fa-solid fa-border-all"></i>
+            <span>All Products</span>
+        </a>
+
+        <a href="#lighters" class="ae-shop-category">
+            <i class="fa-solid fa-fire"></i>
+            <span>Lighters</span>
+        </a>
+
+        <a href="#batteries" class="ae-shop-category">
+            <i class="fa-solid fa-battery-full"></i>
+            <span>Batteries</span>
+        </a>
+
+        <a href="#tash" class="ae-shop-category">
+            <i class="fa-solid fa-layer-group"></i>
+            <span>Tash</span>
+        </a>
+
+        <a href="#sports" class="ae-shop-category">
+            <i class="fa-solid fa-futbol"></i>
+            <span>Sports</span>
+        </a>
+
+        <a href="#toys" class="ae-shop-category">
+            <i class="fa-solid fa-car-side"></i>
+            <span>Toys</span>
+        </a>
+
+        <a href="#pakistan" class="ae-shop-category">
+            <i class="fa-solid fa-flag"></i>
+            <span>Pakistan Items</span>
+        </a>
+
+    </div>
+
+</section>
+
+<!-- ALL PRODUCTS -->
+
+
+
+<!-- LIGHTERS -->
+<!-- LIGHTERS -->
+<section class="ae-product-category" id="lighters">
+
+    <div class="ae-category-banner">
+
+    <img src="assets/lighter category image.jpeg"
+         alt="Lighters Collection">
+
+    <div class="ae-category-banner-overlay">
+        <h2>LIGHTERS</h2>
+        <p>Explore Our Collection</p>
+    </div>
+    </div>
+
+    <div class="ae-product-grid">
+
+        <!-- PRODUCT 1 -->
+        <!-- PRODUCT 1: ZUNLI GOLDEN STYLE LIGHTER -->
+<div class="ae-product-card"
+     data-id="zunli-golden-001"
+     data-name="Zunli Golden Style Lighter"
+     data-price="1770"
+     data-image="assets/products/zunli-golden-style-lighter.webp">
+
+    <div class="ae-product-image">
+        <img
+            src="assets/first lighter image.jpeg"
+            alt="Zunli Golden Style Lighter Pack of 25"
+            loading="lazy">
+    </div>
+
+    <div class="ae-product-info">
+
+        <span class="ae-product-category-name">LIGHTERS</span>
+
+        <h3>Zunli Golden Style Lighter</h3>
+
+        <p class="ae-product-description">
+            Pack of 25 pieces in multiple colours.
+            Premium style with a unique design.
+        </p>
+
+        <p class="ae-product-price">Rs. 1,770</p>
+
+        <button class="ae-add-cart-btn" type="button">
+            <i class="fa-solid fa-cart-plus"></i>
+            Add to Cart
+        </button>
+
+    </div>
+
+</div>
+
+
+
+
+</section>
+
+<!-- LIGHTERS CATEGORY BANNER -->
+
+
+
+
+
+
+
+
+
+
+<!-- BATTERIES -->
+<section class="ae-product-category" id="batteries">
+    <h2>Batteries</h2>
+    <div class="ae-product-grid">
+        <!-- Battery product cards will go here -->
+    </div>
+</section>
+
+
+<!-- TASH -->
+<section class="ae-product-category" id="tash">
+    <h2>Tash</h2>
+    <div class="ae-product-grid">
+        <!-- Tash product cards will go here -->
+    </div>
+</section>
+
+
+<!-- SPORTS -->
+<section class="ae-product-category" id="sports">
+    <h2>Sports</h2>
+    <div class="ae-product-grid">
+        <!-- Sports product cards will go here -->
+    </div>
+</section>
+
+
+<!-- TOYS -->
+<section class="ae-product-category" id="toys">
+    <h2>Toys</h2>
+    <div class="ae-product-grid">
+        <!-- Toy product cards will go here -->
+    </div>
+</section>
+
+
+<!-- PAKISTAN ITEMS -->
+<section class="ae-product-category" id="pakistan">
+    <h2>Pakistan Items</h2>
+    <div class="ae-product-grid">
+        <!-- Pakistan product cards will go here -->
+    </div>
+</section>
+
+
+<!-- ============================================================================================================== -->
 
     <!-- FOOTER -->
     <footer class="ae-footer">
@@ -369,6 +540,119 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 });
+
+
+document.querySelectorAll(".ae-shop-category").forEach(button => {
+
+    button.addEventListener("click", function () {
+
+        document.querySelectorAll(".ae-shop-category").forEach(item => {
+            item.classList.remove("active");
+        });
+
+        this.classList.add("active");
+
+    });
+
+});
+
+
+    </script>
+
+
+<!-- /==============+++++++++++++++++++++++++++=========================+++++++++++++++++++++++++++ -->
+    <script>
+
+
+     
+       
+document.addEventListener("DOMContentLoaded", function () {
+
+    console.log("Amysa Shop JS loaded successfully!");
+
+    function getCart() {
+        try {
+            const cart = JSON.parse(localStorage.getItem("amysaCart")) || [];
+            return Array.isArray(cart) ? cart : [];
+        } catch (error) {
+            return [];
+        }
+    }
+
+    function updateCartCount() {
+        const cart = getCart();
+
+        const total = cart.reduce(function (sum, item) {
+            return sum + (Number(item.quantity) || 0);
+        }, 0);
+
+        document.querySelectorAll(".cart-count").forEach(function (counter) {
+            counter.textContent = total;
+        });
+    }
+
+    document.addEventListener("click", function (event) {
+
+        const button = event.target.closest(".ae-add-cart-btn");
+
+        if (!button) return;
+
+        const card = button.closest(".ae-product-card");
+
+        if (!card) {
+            console.error("Product card not found!");
+            return;
+        }
+
+        const product = {
+            id: card.dataset.id,
+            name: card.dataset.name,
+            price: Number(card.dataset.price),
+            image: card.dataset.image
+        };
+
+        if (!product.id || !product.name || !product.image ||
+            !Number.isFinite(product.price) || product.price < 0) {
+            alert("Product details are missing. Check your product HTML.");
+            return;
+        }
+
+        const cart = getCart();
+
+        const existing = cart.find(item => item.id === product.id);
+
+        if (existing) {
+            existing.quantity = (Number(existing.quantity) || 0) + 1;
+        } else {
+            cart.push({
+                ...product,
+                quantity: 1
+            });
+        }
+
+        localStorage.setItem("amysaCart", JSON.stringify(cart));
+
+        updateCartCount();
+
+        const originalHTML = button.innerHTML;
+
+        button.innerHTML = '<i class="fa-solid fa-check"></i> Added to Cart';
+        button.disabled = true;
+
+        setTimeout(function () {
+            button.innerHTML = originalHTML;
+            button.disabled = false;
+        }, 1200);
+
+        console.log("Product added:", product);
+
+    });
+
+    updateCartCount();
+
+});
+
+
 
     </script>
 

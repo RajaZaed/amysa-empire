@@ -1,0 +1,447 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shopping Cart | Amysa Empire</title>
+
+    <!-- SHARED CSS -->
+    <!-- <link rel="stylesheet" href="css/style.css"> -->
+
+    <!-- CART PAGE CSS -->
+    <link rel="stylesheet" href="css/cart.css">
+    <link rel="icon" href="assets/Amysa Empire Shopping Badge.png">
+
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+<script src="js/cart-counter.js" defer></script>
+<body>
+
+    <!-- TOP INFORMATION BAR -->
+    <div class="top-bar">
+
+        <div class="top-left">
+            <span>
+                <i class="fa-solid fa-truck-fast"></i>
+                Nationwide Delivery Across Pakistan
+            </span>
+
+            <span>
+                <i class="fa-solid fa-shield-halved"></i>
+                Secure Online Payment & Cash on Delivery
+            </span>
+
+            <span>
+                <i class="fa-solid fa-headset"></i>
+                24/7 Support
+            </span>
+        </div>
+
+        <div class="social-icons">
+            <a href="#"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+
+    </div>
+
+
+    <!-- MAIN HEADER -->
+    <header class="main-header">
+
+        <a href="index.html" class="brand">
+
+            <img src="assets/Amysa Empire Shopping Badge.png" alt="Amysa Empire Logo">
+
+            <div class="brand-text">
+                <h1>Amysa <span>Empire</span></h1>
+                <p>Where People Purchase Goods</p>
+            </div>
+
+        </a>
+
+        <form class="search-box" id="searchForm">
+
+            <input type="search" id="searchInput" placeholder="Search for products...">
+
+            <button type="submit" aria-label="Search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+
+        </form>
+
+        <div class="header-actions">
+
+            <a href="#" class="account-link">
+                <i class="fa-solid fa-user"></i>
+                <span>My Account</span>
+                <i class="fa-solid fa-chevron-down small-arrow"></i>
+            </a>
+
+            <a href="cart.html" class="cart-link">
+                <div class="cart-icon">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-count">0</span>
+                </div>
+                <span>Cart</span>
+            </a>
+
+        </div>
+
+        <!-- MOBILE TOGGLE -->
+        <button
+            class="mobile-toggle"
+            id="mobileToggle"
+            type="button"
+            aria-label="Open navigation"
+            aria-expanded="false"
+            aria-controls="navbar">
+
+            <i class="fa-solid fa-ellipsis-vertical"></i>
+
+        </button>
+
+    </header>
+
+
+    <!-- NAVIGATION -->
+    <nav class="navbar" id="navbar">
+
+        <a href="shop.html" class="category-button">
+            <i class="fa-solid fa-bars"></i>
+            <span>All Categories</span>
+            <i class="fa-solid fa-chevron-down"></i>
+        </a>
+
+        <div class="nav-links">
+
+            <a href="index.html" class="nav-link">
+                <i class="fa-solid fa-house"></i>
+                Home
+            </a>
+
+            <a href="shop.html" class="nav-link">
+                <i class="fa-solid fa-store"></i>
+                Shop
+            </a>
+
+            <a href="about.html" class="nav-link">
+                <i class="fa-solid fa-circle-info"></i>
+                About Us
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- CART PAGE CONTENT -->
+    <main class="ae-cart-main">
+
+        <section class="ae-cart-heading">
+            <span>YOUR SHOPPING BAG</span>
+            <h1>Shopping <span>Cart</span></h1>
+            <p>Review your selected products before checkout.</p>
+        </section>
+
+        <section class="ae-cart-layout">
+
+            <!-- CART PRODUCTS -->
+            <div class="ae-cart-products">
+
+                <div class="ae-cart-products-heading">
+                    <h2>Your Items</h2>
+                    <span id="cartItemCount">0 Items</span>
+                </div>
+
+                <div id="cartItems"></div>
+
+                <div class="ae-cart-empty" id="emptyCart" style="display:none;">
+
+                    <i class="fa-solid fa-bag-shopping"></i>
+
+                    <h3>Your cart is empty</h3>
+
+                    <p>You haven't added any products yet.</p>
+
+                    <a href="shop.html">Continue Shopping</a>
+
+                </div>
+
+            </div>
+
+
+            <!-- ORDER SUMMARY -->
+            <aside class="ae-cart-summary">
+
+                <h2>Order Summary</h2>
+
+                <div class="ae-summary-row">
+                    <span>Subtotal</span>
+                    <strong id="cartSubtotal">Rs. 0</strong>
+                </div>
+
+                <div class="ae-summary-row">
+                    <span>Delivery</span>
+                    <strong>Calculated later</strong>
+                </div>
+
+                <div class="ae-summary-divider"></div>
+
+                <div class="ae-summary-total">
+                    <span>Total</span>
+                    <strong id="cartTotal">Rs. 0</strong>
+                </div>
+
+                <button class="ae-checkout-btn" id="checkoutBtn" disabled>
+                    Proceed to Checkout
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+                <a href="shop.html" class="ae-continue-shopping">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Continue Shopping
+                </a>
+
+            </aside>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <!-- Copy your existing ae-footer from shop.html here -->
+
+
+    <!-- CART JAVASCRIPT -->
+    <script src="js/cart.js" defer></script>
+
+    <!-- MOBILE NAVIGATION -->
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const mobileToggle = document.getElementById("mobileToggle");
+        const navbar = document.getElementById("navbar");
+
+        if (!mobileToggle || !navbar) return;
+
+        function closeMenu() {
+            navbar.classList.remove("is-open");
+            mobileToggle.innerHTML = '<i class="fa-solid fa-ellipsis-vertical"></i>';
+            mobileToggle.setAttribute("aria-expanded", "false");
+        }
+
+        mobileToggle.addEventListener("click", function () {
+
+            const isOpen = navbar.classList.toggle("is-open");
+
+            mobileToggle.innerHTML = isOpen
+                ? '<i class="fa-solid fa-xmark"></i>'
+                : '<i class="fa-solid fa-ellipsis-vertical"></i>';
+
+            mobileToggle.setAttribute("aria-expanded", isOpen);
+
+        });
+
+        document.addEventListener("click", function (event) {
+            if (!navbar.contains(event.target) &&
+                !mobileToggle.contains(event.target)) {
+                closeMenu();
+            }
+        });
+
+        navbar.querySelectorAll(".nav-link").forEach(function (link) {
+            link.addEventListener("click", closeMenu);
+        });
+
+        window.addEventListener("resize", function () {
+            if (window.innerWidth > 850) closeMenu();
+        });
+
+    });
+
+
+
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const cartItemsContainer = document.getElementById("cartItems");
+    const emptyCart = document.getElementById("emptyCart");
+
+    const subtotalElement = document.getElementById("cartSubtotal");
+    const totalElement = document.getElementById("cartTotal");
+    const countElement = document.getElementById("cartItemCount");
+
+    const checkoutBtn = document.getElementById("checkoutBtn");
+
+    let cart = [];
+
+    try {
+        cart = JSON.parse(localStorage.getItem("amysaCart")) || [];
+        if (!Array.isArray(cart)) cart = [];
+    } catch {
+        cart = [];
+    }
+
+    function saveCart() {
+        localStorage.setItem("amysaCart", JSON.stringify(cart));
+    }
+
+    function formatPrice(price) {
+        return "Rs. " + price.toLocaleString("en-PK");
+    }
+
+    function updateHeaderCount(totalQuantity) {
+        document.querySelectorAll(".cart-count").forEach(function (badge) {
+            badge.textContent = totalQuantity;
+        });
+    }
+
+    function renderCart() {
+
+        cartItemsContainer.innerHTML = "";
+
+        let subtotal = 0;
+        let totalQuantity = 0;
+
+        cart.forEach(function (product) {
+
+            product.price = Math.max(0, Number(product.price) || 0);
+            product.quantity = Math.max(1, Math.floor(Number(product.quantity) || 1));
+
+            subtotal += product.price * product.quantity;
+            totalQuantity += product.quantity;
+
+        });
+
+        if (cart.length === 0) {
+            emptyCart.style.display = "block";
+            checkoutBtn.disabled = true;
+        } else {
+            emptyCart.style.display = "none";
+            checkoutBtn.disabled = false;
+        }
+
+        cart.forEach(function (product, index) {
+
+            const item = document.createElement("div");
+            item.className = "ae-cart-item";
+
+            const imageBox = document.createElement("div");
+            imageBox.className = "ae-cart-item-image";
+
+            const image = document.createElement("img");
+            image.src = product.image || "";
+            image.alt = product.name || "Product";
+
+            imageBox.appendChild(image);
+
+            const info = document.createElement("div");
+            info.className = "ae-cart-item-info";
+
+            const name = document.createElement("h3");
+            name.textContent = product.name || "Product";
+
+            const price = document.createElement("p");
+            price.textContent = formatPrice(product.price);
+
+            const quantityBox = document.createElement("div");
+            quantityBox.className = "ae-cart-quantity";
+
+            const decrease = document.createElement("button");
+            decrease.type = "button";
+            decrease.textContent = "−";
+            decrease.dataset.action = "decrease";
+            decrease.dataset.index = index;
+            decrease.setAttribute("aria-label", "Decrease quantity");
+
+            const quantity = document.createElement("span");
+            quantity.textContent = product.quantity;
+
+            const increase = document.createElement("button");
+            increase.type = "button";
+            increase.textContent = "+";
+            increase.dataset.action = "increase";
+            increase.dataset.index = index;
+            increase.setAttribute("aria-label", "Increase quantity");
+
+            quantityBox.append(decrease, quantity, increase);
+
+            const remove = document.createElement("button");
+            remove.type = "button";
+            remove.className = "ae-cart-remove";
+            remove.textContent = "Remove";
+            remove.dataset.action = "remove";
+            remove.dataset.index = index;
+
+            info.append(name, price, quantityBox, remove);
+            item.append(imageBox, info);
+
+            cartItemsContainer.appendChild(item);
+
+        });
+
+        subtotalElement.textContent = formatPrice(subtotal);
+        totalElement.textContent = formatPrice(subtotal);
+
+        countElement.textContent =
+            totalQuantity + (totalQuantity === 1 ? " Item" : " Items");
+
+        updateHeaderCount(totalQuantity);
+
+        saveCart();
+    }
+
+    cartItemsContainer.addEventListener("click", function (event) {
+
+        const button = event.target.closest("button[data-action]");
+
+        if (!button) return;
+
+        const index = Number(button.dataset.index);
+        const action = button.dataset.action;
+
+        if (!Number.isInteger(index) || !cart[index]) return;
+
+        if (action === "increase") {
+            cart[index].quantity++;
+        }
+
+        if (action === "decrease") {
+            cart[index].quantity--;
+
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+        }
+
+        if (action === "remove") {
+            cart.splice(index, 1);
+        }
+
+        renderCart();
+
+    });
+
+    renderCart();
+
+});
+
+    </script>
+
+</body>
+</html>

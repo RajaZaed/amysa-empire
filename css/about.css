@@ -1320,3 +1320,43 @@ button {
         width: 100%;
     }
 }
+
+
+/* MOBILE HEADER - KEEP CART VISIBLE */
+
+@media (max-width: 600px) {
+
+    .header-actions {
+        display: flex !important;
+        align-items: center;
+        gap: 0;
+        margin-left: auto;
+    }
+
+    /* Hide only My Account */
+    .account-link {
+        display: none !important;
+    }
+
+    /* Keep Cart visible */
+    .cart-link {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        margin-right: 12px;
+    }
+
+    .cart-link > span {
+        display: none;
+    }
+
+    .cart-icon {
+        position: relative;
+        font-size: 21px;
+    }
+
+    .cart-count {
+        display: flex;
+    }
+
+}

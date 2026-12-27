@@ -2600,3 +2600,217 @@ button {
     }
 
 }
+
+/* =========================================
+   CUSTOMER COMPLAINT SECTION
+========================================= */
+
+.ae-complaint-section {
+    padding: 65px 6%;
+    background: #f7f5fb;
+}
+
+.ae-complaint-container {
+    max-width: 1150px;
+    min-height: 260px;
+    margin: auto;
+    padding: 40px 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 55px;
+    border-radius: 22px;
+    background: linear-gradient(120deg, #100020, #26004d, #400078);
+    border: 1px solid rgba(255, 202, 40, 0.35);
+    box-shadow: 0 15px 40px rgba(38, 0, 77, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+/* DECORATIVE GLOW */
+
+.ae-complaint-container::before {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    top: -130px;
+    right: -60px;
+    background: rgba(255, 202, 40, 0.12);
+    filter: blur(70px);
+    border-radius: 50%;
+}
+
+.ae-complaint-container::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    bottom: -140px;
+    left: 10%;
+    background: rgba(170, 60, 255, 0.25);
+    filter: blur(65px);
+    border-radius: 50%;
+}
+
+/* 3D EMAIL ICON */
+
+.ae-complaint-icon {
+    width: 155px;
+    height: 155px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border-radius: 30px;
+    background: linear-gradient(145deg, #4b0780, #18002d);
+    border: 1px solid rgba(255, 202, 40, 0.5);
+    box-shadow:
+        0 15px 0 #100020,
+        0 20px 25px rgba(0, 0, 0, 0.4),
+        inset 0 3px 10px rgba(255,255,255,0.15);
+    transform: perspective(500px) rotateY(-10deg) rotateX(5deg);
+}
+
+.ae-complaint-icon > i {
+    position: relative;
+    z-index: 2;
+    font-size: 75px;
+    color: #ffca28;
+    text-shadow:
+        0 4px 0 #a66d00,
+        0 8px 15px rgba(0, 0, 0, 0.5);
+}
+
+.ae-icon-glow {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background: #8c25ff;
+    filter: blur(40px);
+    opacity: 0.6;
+}
+
+.ae-complaint-badge {
+    position: absolute;
+    top: -13px;
+    right: -13px;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #ffe477, #ffb800);
+    color: #26004d;
+    border: 3px solid #26004d;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.4);
+    z-index: 3;
+}
+
+/* TEXT CONTENT */
+
+.ae-complaint-content {
+    position: relative;
+    z-index: 2;
+    max-width: 600px;
+}
+
+.ae-complaint-label {
+    display: inline-block;
+    color: #ffca28;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.ae-complaint-content h2 {
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    margin: 0 0 12px;
+}
+
+.ae-complaint-content h2 span {
+    color: #ffca28;
+}
+
+.ae-complaint-content p {
+    color: rgba(255,255,255,0.8);
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.ae-complaint-email {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    padding: 13px 19px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #ffdf65, #ffca28);
+    color: #26004d;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    transition: 0.3s ease;
+}
+
+.ae-complaint-email:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px rgba(255,202,40,0.2);
+}
+
+.ae-complaint-email i:last-child {
+    font-size: 10px;
+}
+
+.ae-complaint-content small {
+    display: block;
+    color: rgba(255,255,255,0.55);
+    font-size: 10px;
+    margin-top: 15px;
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+
+    .ae-complaint-section {
+        padding: 40px 5%;
+    }
+
+    .ae-complaint-container {
+        padding: 35px 20px;
+        flex-direction: column;
+        text-align: center;
+        gap: 30px;
+    }
+
+    .ae-complaint-icon {
+        width: 115px;
+        height: 115px;
+    }
+
+    .ae-complaint-icon > i {
+        font-size: 55px;
+    }
+
+    .ae-complaint-content h2 {
+        font-size: 27px;
+    }
+
+    .ae-complaint-content p {
+        font-size: 11px;
+    }
+
+    .ae-complaint-email {
+        font-size: 11px;
+        padding: 12px 13px;
+        gap: 8px;
+    }
+
+}

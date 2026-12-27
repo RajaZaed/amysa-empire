@@ -1701,13 +1701,13 @@
 
     <script>
 
+
 document.addEventListener("DOMContentLoaded", function () {
 
     const mobileToggle = document.getElementById("mobileToggle");
     const navbar = document.getElementById("navbar");
 
     if (!mobileToggle || !navbar) return;
-
 
     // OPEN / CLOSE MOBILE MENU
     mobileToggle.addEventListener("click", function () {
@@ -1722,7 +1722,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-
     // CLOSE MENU FUNCTION
     function closeMenu() {
 
@@ -1734,7 +1733,6 @@ document.addEventListener("DOMContentLoaded", function () {
         mobileToggle.setAttribute("aria-expanded", "false");
 
     }
-
 
     // CLICK OUTSIDE TO CLOSE
     document.addEventListener("click", function (event) {
@@ -1748,7 +1746,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-
     // CLOSE AFTER CLICKING NAVIGATION LINKS
     const links = document.querySelectorAll(".nav-link");
 
@@ -1760,7 +1757,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-
     // CLOSE WHEN SWITCHING TO DESKTOP
     window.addEventListener("resize", function () {
 
@@ -1769,7 +1765,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
     });
-
 
     // SEARCH FORM
     const searchForm = document.getElementById("searchForm");
@@ -1798,6 +1793,7 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 
+// SHOP CATEGORY BUTTONS
 document.querySelectorAll(".ae-shop-category").forEach(button => {
 
     button.addEventListener("click", function () {
@@ -1813,40 +1809,51 @@ document.querySelectorAll(".ae-shop-category").forEach(button => {
 });
 
 
-    </script>
+// =====================================================
+// AMYSA EMPIRE - SHOP CART FUNCTIONALITY
+// =====================================================
 
-
-<!-- /==============+++++++++++++++++++++++++++=========================+++++++++++++++++++++++++++ -->
-    <script>
-
-
-     
-       
 document.addEventListener("DOMContentLoaded", function () {
 
     console.log("Amysa Shop JS loaded successfully!");
 
+    // GET CART
     function getCart() {
+
         try {
+
             const cart = JSON.parse(localStorage.getItem("amysaCart")) || [];
+
             return Array.isArray(cart) ? cart : [];
+
         } catch (error) {
+
             return [];
+
         }
+
     }
 
+    // UPDATE CART COUNT
     function updateCartCount() {
+
         const cart = getCart();
 
         const total = cart.reduce(function (sum, item) {
+
             return sum + (Number(item.quantity) || 0);
+
         }, 0);
 
         document.querySelectorAll(".cart-count").forEach(function (counter) {
+
             counter.textContent = total;
+
         });
+
     }
 
+    // ADD PRODUCTS TO CART
     document.addEventListener("click", function (event) {
 
         const button = event.target.closest(".ae-add-cart-btn");
@@ -1856,64 +1863,106 @@ document.addEventListener("DOMContentLoaded", function () {
         const card = button.closest(".ae-product-card");
 
         if (!card) {
+
             console.error("Product card not found!");
+
             return;
+
         }
 
+        // GET PRODUCT CATEGORY
+        const categoryElement = card.querySelector(".ae-product-category-name");
+
+        // PRODUCT DETAILS
         const product = {
+
             id: card.dataset.id,
+
             name: card.dataset.name,
+
             price: Number(card.dataset.price),
-            image: card.dataset.image
+
+            image: card.dataset.image,
+
+            category: categoryElement
+                ? categoryElement.textContent.trim().toUpperCase()
+                : ""
+
         };
 
-        if (!product.id || !product.name || !product.image ||
-            !Number.isFinite(product.price) || product.price < 0) {
+        // VALIDATE PRODUCT
+        if (
+            !product.id ||
+            !product.name ||
+            !product.image ||
+            !Number.isFinite(product.price) ||
+            product.price < 0
+        ) {
+
             alert("Product details are missing. Check your product HTML.");
+
             return;
+
         }
 
         const cart = getCart();
 
         const existing = cart.find(item => item.id === product.id);
 
-       if (existing) {
-    existing.quantity = (Number(existing.quantity) || 0) + 1;
-    existing.image = product.image;
-    existing.name = product.name;
-    existing.price = product.price;
-} else {
-    cart.push({
-        ...product,
-        quantity: 1
-    });
-}
+        // UPDATE EXISTING PRODUCT OR ADD NEW PRODUCT
+        if (existing) {
 
+            existing.quantity = (Number(existing.quantity) || 0) + 1;
+
+            existing.image = product.image;
+
+            existing.name = product.name;
+
+            existing.price = product.price;
+
+            existing.category = product.category;
+
+        } else {
+
+            cart.push({
+
+                ...product,
+
+                quantity: 1
+
+            });
+
+        }
+
+        // SAVE CART
         localStorage.setItem("amysaCart", JSON.stringify(cart));
 
         updateCartCount();
 
+        // BUTTON FEEDBACK
         const originalHTML = button.innerHTML;
 
-        button.innerHTML = '<i class="fa-solid fa-check"></i> Added to Cart';
+        button.innerHTML =
+            '<i class="fa-solid fa-check"></i> Added to Cart';
+
         button.disabled = true;
 
         setTimeout(function () {
+
             button.innerHTML = originalHTML;
+
             button.disabled = false;
+
         }, 1200);
 
         console.log("Product added:", product);
 
     });
 
+    // INITIAL CART COUNT
     updateCartCount();
 
 });
-
-
-
-    </script>
-
+</script>
 </body>
 </html>

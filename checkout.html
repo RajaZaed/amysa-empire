@@ -1,0 +1,867 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout | Amysa Empire</title>
+    <link rel="icon" href="assets/Amysa Empire Shopping Badge.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Checkout CSS -->
+    <link rel="stylesheet" href="css/checkout.css">
+
+</head>
+
+<body>
+
+    <!-- CHECKOUT PAGE -->
+    <main class="ae-checkout-page">
+
+        <!-- CHECKOUT HEADER -->
+        <header class="ae-checkout-header">
+
+            <a href="index.html" class="ae-checkout-brand">
+                AMYSA <span>EMPIRE</span>
+            </a>
+
+            <p>NEW ORDER</p>
+
+            <small>Complete your information to place your order</small>
+
+        </header>
+
+
+        <!-- EMPTY CART MESSAGE -->
+        <div id="checkoutEmpty" class="ae-checkout-empty" hidden>
+
+            <i class="fa-solid fa-cart-shopping"></i>
+
+            <h2>Your Cart Is Empty</h2>
+
+            <p>Please add products before proceeding to checkout.</p>
+
+            <a href="shop.html">Continue Shopping</a>
+
+        </div>
+
+
+        <!-- CHECKOUT FORM -->
+        <form id="checkoutForm" class="ae-checkout-layout">
+
+            <!-- LEFT COLUMN -->
+            <div class="ae-checkout-left">
+
+
+                <!-- BUYER INFORMATION -->
+                <section class="ae-checkout-card">
+
+                    <div class="ae-checkout-section-heading">
+                        <span>01</span>
+
+                        <div>
+                            <h2>Buyer Information</h2>
+                            <p>Enter your delivery details</p>
+                        </div>
+                    </div>
+
+                    <div class="ae-form-grid">
+
+                        <div class="ae-form-group full">
+                            <label for="customerName">Full Name *</label>
+                            <input
+                                type="text"
+                                id="customerName"
+                                name="customerName"
+                                placeholder="Enter your full name"
+                                autocomplete="name"
+                                required>
+                        </div>
+
+                        <div class="ae-form-group full">
+                            <label for="customerPhone">Phone Number *</label>
+                            <input
+                                type="tel"
+                                id="customerPhone"
+                                name="customerPhone"
+                                placeholder="03XXXXXXXXX"
+                                pattern="03[0-9]{9}"
+                                maxlength="11"
+                                title="Enter a valid 11-digit Pakistani mobile number starting with 03"
+                                autocomplete="tel"
+                                required>
+                        </div>
+
+                       <div class="ae-form-group">
+    <label for="customerCity">Delivery Location *</label>
+
+    <select id="customerCity" name="customerCity" required>
+        <option value="">Select Delivery Location</option>
+        <option value="inside-lahore">Inside Lahore City — Rs. 230</option>
+        <option value="outside-lahore">Outside Lahore City — Rs. 400</option>
+    </select>
+</div>
+
+                        <div class="ae-form-group">
+                            <label for="customerArea">Location / Area *</label>
+                            <input
+                                type="text"
+                                id="customerArea"
+                                name="customerArea"
+                                placeholder="e.g. Johar Town"
+                                required>
+                        </div>
+
+                        <div class="ae-form-group full">
+                            <label for="customerAddress">
+                                Street and Complete Address
+                                <span>(Optional)</span>
+                            </label>
+
+                            <textarea
+                                id="customerAddress"
+                                name="customerAddress"
+                                rows="3"
+                                placeholder="House number, street, block, landmark..."></textarea>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ORDER PRODUCTS -->
+                <section class="ae-checkout-card">
+
+                    <div class="ae-checkout-section-heading">
+                        <span>02</span>
+
+                        <div>
+                            <h2>Your Order</h2>
+                            <p>Review your selected products</p>
+                        </div>
+                    </div>
+
+                    <div id="checkoutProducts" class="ae-checkout-products"></div>
+
+                </section>
+
+
+                <!-- DELIVERY INFORMATION -->
+                <section class="ae-checkout-card">
+
+                    <div class="ae-checkout-section-heading">
+                        <span>03</span>
+
+                        <div>
+                            <h2>Delivery Information</h2>
+                            <p>Delivery charges are calculated by city</p>
+                        </div>
+                    </div>
+
+                    <div class="ae-delivery-info">
+
+                        <div>
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>Lahore</span>
+                            <strong>Rs. 230</strong>
+                        </div>
+
+                        <div>
+                            <i class="fa-solid fa-truck"></i>
+                            <span>All other cities in Pakistan</span>
+                            <strong>Rs. 400</strong>
+                        </div>
+
+                    </div>
+
+                    <p class="ae-delivery-note">
+                        Delivery charges are added to your order total.
+                    </p>
+
+                </section>
+
+
+                <!-- PAYMENT INFORMATION -->
+                <section class="ae-checkout-card">
+
+                    <div class="ae-checkout-section-heading">
+                        <span>04</span>
+
+                        <div>
+                            <h2>Payment Information</h2>
+                            <p>Payment rules for your selected products</p>
+                        </div>
+                    </div>
+
+                    <div id="paymentBreakdown" class="ae-payment-breakdown"></div>
+
+                    <div id="onlinePaymentBox" class="ae-online-payment" hidden>
+
+                        <label for="paymentMethod">
+                            Select Online Payment Method *
+                        </label>
+
+                        <select id="paymentMethod" name="paymentMethod">
+
+                            <option value="">Choose payment method</option>
+
+                            <option value="Easypaisa">Easypaisa</option>
+
+                            <option value="JazzCash">JazzCash</option>
+
+                            <option value="Bank Transfer">Bank Transfer</option>
+
+                        </select>
+
+                        <p>
+                            After receiving your order, our team will share
+                            the payment account details with you on WhatsApp.
+                            Please do not transfer money before confirming
+                            the details.
+                        </p>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- RIGHT COLUMN -->
+            <aside class="ae-checkout-right">
+
+                <section class="ae-checkout-card ae-order-total-card">
+
+                    <div class="ae-checkout-section-heading">
+                        <span>05</span>
+
+                        <div>
+                            <h2>Order Summary</h2>
+                            <p>Your payment breakdown</p>
+                        </div>
+                    </div>
+
+
+                    <div class="ae-total-line">
+                        <span>Products Subtotal</span>
+                        <strong id="productsSubtotal">Rs. 0</strong>
+                    </div>
+
+                    <div class="ae-total-line">
+                        <span>Delivery Charges</span>
+                        <strong id="deliveryCharges">Rs. 0</strong>
+                    </div>
+
+                    <div class="ae-total-line ae-total-grand">
+                        <span>Grand Total</span>
+                        <strong id="grandTotal">Rs. 0</strong>
+                    </div>
+
+
+                    <div class="ae-total-payment">
+
+                        <div>
+                            <span>Advance Payment</span>
+                            <strong id="advanceAmount">Rs. 0</strong>
+                        </div>
+
+                        <div>
+                            <span>Cash on Delivery</span>
+                            <strong id="codAmount">Rs. 0</strong>
+                        </div>
+
+                    </div>
+
+
+                    <p class="ae-total-note">
+                        Lighter products require full advance payment.
+                        Other products are eligible for Cash on Delivery.
+                    </p>
+
+
+                    <button
+                        type="submit"
+                        id="placeOrderBtn"
+                        class="ae-place-order-btn">
+
+                        <i class="fa-brands fa-whatsapp"></i>
+                        PLACE ORDER ON WHATSAPP
+
+                    </button>
+
+
+                    <p class="ae-secure-note">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        Your order details will be prepared for WhatsApp.
+                    </p>
+
+
+                    <a href="cart.html" class="ae-back-cart">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        Back to Cart
+                    </a>
+
+                </section>
+
+            </aside>
+
+        </form>
+
+
+        <!-- FOOTER -->
+        <footer class="ae-checkout-footer">
+
+            © <span id="checkoutYear"></span>
+            Amysa Empire. All Rights Reserved.
+
+        </footer>
+
+    </main>
+
+
+    <!-- CHECKOUT JAVASCRIPT -->
+    <script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    // =========================================
+    // SETTINGS
+    // =========================================
+
+    const WHATSAPP_NUMBER = "923707986317";
+
+    const DELIVERY_LAHORE = 230;
+    const DELIVERY_OTHER = 400;
+
+    const cart = getCart();
+
+    const checkoutForm = document.getElementById("checkoutForm");
+    const checkoutEmpty = document.getElementById("checkoutEmpty");
+    const checkoutProducts = document.getElementById("checkoutProducts");
+
+    const onlinePaymentBox = document.getElementById("onlinePaymentBox");
+    const paymentMethod = document.getElementById("paymentMethod");
+    const placeOrderBtn = document.getElementById("placeOrderBtn");
+
+    let orderTotals = {
+        productsSubtotal: 0,
+        delivery: 0,
+        grandTotal: 0,
+        advanceAmount: 0,
+        codAmount: 0
+    };
+
+
+    // =========================================
+    // GET CART
+    // =========================================
+
+    function getCart() {
+
+        try {
+
+            const savedCart = JSON.parse(localStorage.getItem("amysaCart")) || [];
+
+            return Array.isArray(savedCart) ? savedCart : [];
+
+        } catch (error) {
+
+            return [];
+
+        }
+
+    }
+
+
+    // =========================================
+    // FORMAT PRICE
+    // =========================================
+
+    function formatPrice(amount) {
+
+        return "Rs. " + Number(amount).toLocaleString("en-PK");
+
+    }
+
+
+    // =========================================
+    // CHECK LIGHTER CATEGORY
+    // =========================================
+
+    function isLighter(product) {
+
+        return String(product.category || "")
+            .toUpperCase()
+            .includes("LIGHTER");
+
+    }
+
+
+    // =========================================
+    // DISPLAY EMPTY CART
+    // =========================================
+
+    if (!cart.length) {
+
+        checkoutForm.hidden = true;
+        checkoutEmpty.hidden = false;
+
+        return;
+
+    }
+
+
+    // =========================================
+    // CHECK PRODUCT CATEGORY DATA
+    // =========================================
+
+    const missingCategory = cart.some(function (product) {
+
+        return !product.category;
+
+    });
+
+    if (missingCategory) {
+
+        placeOrderBtn.disabled = true;
+
+        checkoutProducts.innerHTML = `
+            <p style="color:#b00020;font-size:12px;">
+                Some cart products are missing category information.
+                Please return to the shop, clear your old cart and add
+                the products again.
+            </p>
+        `;
+
+        return;
+
+    }
+
+
+    // =========================================
+    // DISPLAY PRODUCTS
+    // =========================================
+
+    function displayProducts() {
+
+        checkoutProducts.innerHTML = "";
+
+        cart.forEach(function (product) {
+
+            const quantity = Number(product.quantity) || 0;
+            const price = Number(product.price) || 0;
+            const lineTotal = price * quantity;
+
+            const productElement = document.createElement("div");
+
+            productElement.className = "ae-checkout-product";
+
+            productElement.innerHTML = `
+
+                <img src="${escapeHTML(product.image)}"
+                     alt="${escapeHTML(product.name)}">
+
+                <div class="ae-checkout-product-info">
+
+                    <h4>${escapeHTML(product.name)}</h4>
+
+                    <p>${escapeHTML(product.category)}</p>
+
+                    <p>Quantity: ${quantity} × ${formatPrice(price)}</p>
+
+                </div>
+
+                <div class="ae-checkout-product-price">
+                    ${formatPrice(lineTotal)}
+                </div>
+
+            `;
+
+            checkoutProducts.appendChild(productElement);
+
+        });
+
+    }
+
+
+    // =========================================
+    // ESCAPE HTML
+    // =========================================
+
+    function escapeHTML(value) {
+
+        return String(value ?? "").replace(/[&<>"']/g, function (char) {
+
+            const entities = {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            };
+
+            return entities[char];
+
+        });
+
+    }
+
+
+    // =========================================
+    // CALCULATE ORDER
+    // =========================================
+
+    function calculateOrder() {
+
+        const cityInput = document.getElementById("customerCity");
+
+        const city = cityInput.value.trim().toLowerCase();
+
+        let productsSubtotal = 0;
+        let lighterSubtotal = 0;
+        let otherSubtotal = 0;
+
+        cart.forEach(function (product) {
+
+            const price = Number(product.price) || 0;
+            const quantity = Number(product.quantity) || 0;
+
+            const total = price * quantity;
+
+            productsSubtotal += total;
+
+            if (isLighter(product)) {
+
+                lighterSubtotal += total;
+
+            } else {
+
+                otherSubtotal += total;
+
+            }
+
+        });
+
+
+        // DELIVERY CHARGES
+
+        const deliveryLocation = cityInput.value;
+
+const delivery = deliveryLocation === "inside-lahore"
+    ? DELIVERY_LAHORE
+    : deliveryLocation === "outside-lahore"
+        ? DELIVERY_OTHER
+        : 0;
+
+
+        // PAYMENT BREAKDOWN
+
+        const grandTotal = productsSubtotal + delivery;
+
+        const advanceAmount = lighterSubtotal;
+
+        const codAmount = otherSubtotal + delivery;
+
+
+        orderTotals = {
+            productsSubtotal,
+            delivery,
+            grandTotal,
+            advanceAmount,
+            codAmount
+        };
+
+
+        // UPDATE SUMMARY
+
+        document.getElementById("productsSubtotal").textContent =
+            formatPrice(productsSubtotal);
+
+        document.getElementById("deliveryCharges").textContent =
+            formatPrice(delivery);
+
+        document.getElementById("grandTotal").textContent =
+            formatPrice(grandTotal);
+
+        document.getElementById("advanceAmount").textContent =
+            formatPrice(advanceAmount);
+
+        document.getElementById("codAmount").textContent =
+            formatPrice(codAmount);
+
+
+        // SHOW OR HIDE ONLINE PAYMENT
+
+        onlinePaymentBox.hidden = advanceAmount <= 0;
+
+        paymentMethod.required = advanceAmount > 0;
+
+
+        // PAYMENT BREAKDOWN MESSAGE
+
+        const paymentBreakdown = document.getElementById("paymentBreakdown");
+
+        let paymentHTML = "";
+
+        if (advanceAmount > 0) {
+
+            paymentHTML += `
+
+                <div class="ae-payment-rule">
+
+                    <h4>
+                        <i class="fa-solid fa-credit-card"></i>
+                        Advance Payment
+                    </h4>
+
+                    <p>
+                        Lighter products require 100% advance payment:
+                        <strong>${formatPrice(advanceAmount)}</strong>
+                    </p>
+
+                </div>
+
+            `;
+
+        }
+
+        if (codAmount > 0) {
+
+            paymentHTML += `
+
+                <div class="ae-payment-rule">
+
+                    <h4>
+                        <i class="fa-solid fa-truck"></i>
+                        Cash on Delivery
+                    </h4>
+
+                    <p>
+                        Remaining products and delivery charges:
+                        <strong>${formatPrice(codAmount)}</strong>
+                    </p>
+
+                </div>
+
+            `;
+
+        }
+
+        paymentBreakdown.innerHTML = paymentHTML;
+
+    }
+
+
+    // =========================================
+    // UPDATE DELIVERY WHEN CITY CHANGES
+    // =========================================
+
+    document.getElementById("customerCity")
+        .addEventListener("input", calculateOrder);
+
+
+    // =========================================
+    // PLACE ORDER ON WHATSAPP
+    // =========================================
+
+    checkoutForm.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        if (!checkoutForm.reportValidity()) {
+
+            return;
+
+        }
+
+
+        calculateOrder();
+
+
+        // PAYMENT METHOD VALIDATION
+
+        let selectedPayment = "Cash on Delivery";
+
+        if (orderTotals.advanceAmount > 0) {
+
+            if (!paymentMethod.value) {
+
+                alert("Please select an online payment method.");
+
+                paymentMethod.focus();
+
+                return;
+
+            }
+
+            selectedPayment = paymentMethod.value;
+
+        }
+
+
+        // CUSTOMER DETAILS
+
+        const customerName =
+            document.getElementById("customerName").value.trim();
+
+        const customerPhone =
+            document.getElementById("customerPhone").value.trim();
+
+        const customerCity =
+            document.getElementById("customerCity").value.trim();
+
+        const customerArea =
+            document.getElementById("customerArea").value.trim();
+
+        const customerAddress =
+            document.getElementById("customerAddress").value.trim();
+
+
+        // BUILD ORDER MESSAGE
+
+        let message = `*NEW ORDER - AMYSA EMPIRE*\n`;
+
+        message += `============================\n\n`;
+
+        message += `*CUSTOMER INFORMATION*\n`;
+
+        message += `Name: ${customerName}\n`;
+
+        message += `Phone: ${customerPhone}\n`;
+
+        message += `Delivery Location: ${
+    customerCity === "inside-lahore"
+        ? "Inside Lahore City"
+        : "Outside Lahore City"
+}\n`;
+
+        message += `Area: ${customerArea}\n`;
+
+        message += `Address: ${customerAddress || "Not provided"}\n\n`;
+
+
+        // PRODUCTS
+
+        message += `*ORDER PRODUCTS*\n`;
+
+        message += `============================\n`;
+
+        cart.forEach(function (product, index) {
+
+            const quantity = Number(product.quantity) || 0;
+
+            const price = Number(product.price) || 0;
+
+            const lineTotal = quantity * price;
+
+            message += `\n${index + 1}. ${product.name}\n`;
+
+            message += `Category: ${product.category}\n`;
+
+            message += `Quantity: ${quantity}\n`;
+
+            message += `Unit Price: ${formatPrice(price)}\n`;
+
+            message += `Total: ${formatPrice(lineTotal)}\n`;
+
+        });
+
+
+        // PAYMENT DETAILS
+
+        message += `\n============================\n`;
+
+        message += `*PAYMENT SUMMARY*\n\n`;
+
+        message += `Products Subtotal: ${formatPrice(orderTotals.productsSubtotal)}\n`;
+
+        message += `Delivery Charges: ${formatPrice(orderTotals.delivery)}\n`;
+
+        message += `*GRAND TOTAL: ${formatPrice(orderTotals.grandTotal)}*\n\n`;
+
+        message += `Advance Payment: ${formatPrice(orderTotals.advanceAmount)}\n`;
+
+        message += `Cash on Delivery: ${formatPrice(orderTotals.codAmount)}\n`;
+
+        if (orderTotals.advanceAmount > 0) {
+
+            message += `Online Payment Method: ${selectedPayment}\n`;
+
+            message += `Payment Status: Awaiting payment details and confirmation\n`;
+
+        } else {
+
+            message += `Payment Method: Cash on Delivery\n`;
+
+        }
+
+
+        // ORDER DATE AND TIME - PAKISTAN
+
+        const orderDate = new Intl.DateTimeFormat("en-PK", {
+
+            timeZone: "Asia/Karachi",
+
+            dateStyle: "medium",
+
+            timeStyle: "short"
+
+        }).format(new Date());
+
+
+        message += `\nOrder Date: ${orderDate} (Pakistan Time)\n`;
+
+        message += `\nThank you for choosing Amysa Empire!`;
+
+
+        // OPEN WHATSAPP
+
+        const whatsappURL =
+            "https://wa.me/" +
+            WHATSAPP_NUMBER +
+            "?text=" +
+            encodeURIComponent(message);
+
+        window.open(whatsappURL, "_blank");
+
+    });
+
+
+    // =========================================
+    // INITIAL PAGE LOAD
+    // =========================================
+
+    displayProducts();
+
+    calculateOrder();
+
+    const checkoutYear = document.getElementById("checkoutYear");
+
+    if (checkoutYear) {
+
+        checkoutYear.textContent = new Date().getFullYear();
+
+    }
+
+});
+
+
+
+    </script>
+
+</body>
+</html>

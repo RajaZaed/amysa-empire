@@ -77,19 +77,20 @@
 
 
         <!-- SEARCH BAR -->
-        <form class="search-box" id="searchForm">
+      <form class="search-box" id="searchForm" action="shop.html" method="GET">
 
-            <input
-                type="search"
-                id="searchInput"
-                placeholder="Search for products..."
-            >
+    <input
+        type="search"
+        id="searchInput"
+        name="search"
+        placeholder="Search for products..."
+    >
 
-            <button type="submit" aria-label="Search">
-                <i class="fa-solid fa-magnifying-glass"></i>
-            </button>
+    <button type="submit" aria-label="Search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+    </button>
 
-        </form>
+</form>
 
 
         <!-- ACCOUNT AND CART -->
@@ -161,9 +162,13 @@
    <main class="shop-main">
 
     <section class="ae-shop-heading">
-        <h1>Our <span>Products</span></h1>
-        <p>Explore our collection and find what you're looking for.</p>
-    </section>
+    <h1>Our <span>Products</span></h1>
+
+    <p>Explore our collection and find what you're looking for.</p>
+
+    <!-- SEARCH RESULTS MESSAGE -->
+    <p id="searchStatus" style="display: none;"></p>
+</section>
 
     <!-- CATEGORY FILTERS WILL GO HERE -->
 
@@ -886,7 +891,7 @@
             <p>Explore Our Collection</p>
         </div>
     </div>
-
+<p id="searchStatus" style="display:none; text-align:center; color:#d4af37; margin:20px 0;"></p>
     <div class="ae-product-grid">
         <!-- Battery product cards will go here -->
          <div class="ae-product-card"
@@ -1697,7 +1702,59 @@
         </div>
 
     </footer>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
 
+    const params = new URLSearchParams(window.location.search);
+    const query = params.get("search");
+
+    const cards = document.querySelectorAll(".ae-product-card");
+    const categories = document.querySelectorAll(".ae-product-category");
+    const status = document.getElementById("searchStatus");
+
+    if (!query) return;
+
+    const searchWords = query.toLowerCase().trim().split(/\s+/);
+
+    let found = 0;
+
+    cards.forEach(card => {
+
+        const searchableText = (
+            card.innerText + " " +
+            card.dataset.id + " " +
+            card.dataset.name
+        ).toLowerCase();
+
+        const matches = searchWords.every(word =>
+            searchableText.includes(word)
+        );
+
+        card.style.display = matches ? "" : "none";
+
+        if (matches) found++;
+
+    });
+
+    categories.forEach(category => {
+
+        const visibleCards = category.querySelectorAll(
+            ".ae-product-card:not([style*='display: none'])"
+        );
+
+        category.style.display = visibleCards.length ? "" : "none";
+
+    });
+
+    if (status) {
+        status.style.display = "block";
+        status.textContent = found
+            ? found + ' product(s) found for "' + query + '"'
+            : 'No products found for "' + query + '"';
+    }
+
+});
+</script>
 
     <script>
 
@@ -1767,30 +1824,24 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     // SEARCH FORM
-    const searchForm = document.getElementById("searchForm");
-    const searchInput = document.getElementById("searchInput");
+  const searchForm = document.getElementById("searchForm");
+const searchInput = document.getElementById("searchInput");
 
-    if (searchForm && searchInput) {
+if (searchForm && searchInput) {
 
-        searchForm.addEventListener("submit", function (event) {
+    searchForm.addEventListener("submit", function (event) {
 
-            event.preventDefault();
+        event.preventDefault();
 
-            const searchValue = searchInput.value.trim();
+        const searchValue = searchInput.value.trim();
 
-            if (searchValue !== "") {
+        if (searchValue !== "") {
+            window.location.href = "shop.html?search=" + encodeURIComponent(searchValue);
+        }
 
-                window.location.href =
-                    "shop.html?search=" +
-                    encodeURIComponent(searchValue);
+    });
 
-            }
-
-        });
-
-    }
-
-});
+}
 
 
 // SHOP CATEGORY BUTTONS
@@ -1963,6 +2014,349 @@ document.addEventListener("DOMContentLoaded", function () {
     updateCartCount();
 
 });
+
+// ---------------------------====================================------------------------------
+// PRODUCT SEARCH FUNCTIONALITY
+// AMYSA EMPIRE PRODUCT SEARCH
+document.addEventListener("DOMContentLoaded", function () {
+
+    const searchInput = document.getElementById("searchInput");
+    const searchForm = document.getElementById("searchForm");
+    const searchStatus = document.getElementById("searchStatus");
+
+    if (!searchInput) return;
+
+    const params = new URLSearchParams(window.location.search);
+    const searchQuery = params.get("search") || "";
+
+    function filterProducts(query) {
+
+        query = query.trim().toLowerCase();
+
+        const cards = document.querySelectorAll(".ae-product-card");
+        const categories = document.querySelectorAll(".ae-product-category");
+
+        let found = 0;
+
+        cards.forEach(card => {
+
+            const searchableContent = [
+                card.dataset.id || "",
+                card.dataset.name || "",
+                card.querySelector("h3")?.textContent || "",
+                card.querySelector(".ae-product-category-name")?.textContent || "",
+                card.querySelector(".ae-product-description")?.textContent || "",
+card.dataset.keywords || ""
+            ].join(" ").toLowerCase();
+
+            const isMatch = !query || searchableContent.includes(query);
+
+            card.style.display = isMatch ? "" : "none";
+
+            if (isMatch) found++;
+
+        });
+
+        categories.forEach(category => {
+
+            const products = category.querySelectorAll(".ae-product-card");
+
+            const hasVisibleProduct = Array.from(products).some(
+                card => card.style.display !== "none"
+            );
+
+            category.style.display = hasVisibleProduct ? "" : "none";
+
+        });
+
+        if (searchStatus) {
+
+            searchStatus.style.display = query ? "block" : "none";
+
+            searchStatus.textContent = query
+                ? `${found} product(s) found for "${query}"`
+                : "";
+
+        }
+    }
+
+    // Display search results from URL
+    if (searchQuery) {
+        searchInput.value = searchQuery;
+        filterProducts(searchQuery);
+    }
+
+    // Handle new searches
+    if (searchForm) {
+
+        searchForm.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            const query = searchInput.value.trim();
+
+            window.location.href = query
+                ? "shop.html?search=" + encodeURIComponent(query)
+                : "shop.html";
+
+        });
+
+    }
+
+});
+
+
+// ==========================================
+// AMYSA EMPIRE - SMART PRODUCT SEARCH
+// ==========================================
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const searchInput = document.getElementById("searchInput");
+    const searchForm = document.getElementById("searchForm");
+    const searchStatus = document.getElementById("searchStatus");
+
+    if (!searchInput) return;
+
+    // 1. SEARCH SYNONYMS
+    const synonyms = {
+        battery: ["batteries", "cell", "cells"],
+        batteries: ["battery", "cell", "cells"],
+        cell: ["cells", "battery", "batteries"],
+        cells: ["cell", "battery", "batteries"],
+
+        lighter: ["lighters"],
+        lighters: ["lighter"],
+
+        tash: ["card", "cards", "playing"],
+        card: ["cards", "tash"],
+        cards: ["card", "tash", "playing cards"],
+
+        egg: ["boiler", "cooker", "machine"],
+        boiler: ["egg", "cooker", "machine"],
+        cooker: ["egg", "boiler", "machine"],
+
+        smoking: ["cigarette", "smoke"],
+        cigarette: ["smoking", "smoke"],
+
+        single: ["individual", "piece", "one"],
+        individual: ["single", "piece"],
+
+        gold: ["golden"],
+        golden: ["gold"],
+
+        premium: ["luxury", "fancy"],
+        luxury: ["premium", "fancy"],
+        fancy: ["premium", "luxury"]
+    };
+
+    // 2. CATEGORY NAMES AND ALIASES
+    const categoryAliases = {
+        lighters: [
+            "lighter", "lighters"
+        ],
+        batteries: [
+            "electric items", "electric item",
+            "electronic items", "electronic item"
+        ],
+        tash: [
+            "tash", "card", "cards", "playing cards"
+        ],
+        sports: [
+            "cell", "cells", "battery", "batteries"
+        ],
+        toys: [
+            "smoking kit", "smoking kits",
+            "smoking", "cigarette accessories"
+        ],
+        pakistan: [
+            "single lighter", "single lighters",
+            "single", "individual lighter"
+        ]
+    };
+
+    // 3. NORMALIZE SEARCH TEXT
+    function normalize(text) {
+        return String(text || "")
+            .toLowerCase()
+            .replace(/[^a-z0-9\s]/g, " ")
+            .replace(/\s+/g, " ")
+            .trim();
+    }
+
+    // 4. SPELLING SIMILARITY
+    function editDistance(a, b) {
+
+        const matrix = Array.from(
+            { length: a.length + 1 },
+            () => Array(b.length + 1).fill(0)
+        );
+
+        for (let i = 0; i <= a.length; i++) matrix[i][0] = i;
+        for (let j = 0; j <= b.length; j++) matrix[0][j] = j;
+
+        for (let i = 1; i <= a.length; i++) {
+            for (let j = 1; j <= b.length; j++) {
+
+                const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+
+                matrix[i][j] = Math.min(
+                    matrix[i - 1][j] + 1,
+                    matrix[i][j - 1] + 1,
+                    matrix[i - 1][j - 1] + cost
+                );
+            }
+        }
+
+        return matrix[a.length][b.length];
+    }
+
+    function similarWord(queryWord, productWord) {
+
+        if (productWord.includes(queryWord) ||
+            queryWord.includes(productWord)) {
+            return true;
+        }
+
+        if (queryWord.length < 4 || productWord.length < 4) {
+            return false;
+        }
+
+        const allowedMistakes = queryWord.length >= 7 ? 2 : 1;
+
+        return editDistance(queryWord, productWord) <= allowedMistakes;
+    }
+
+    // 5. SEARCH PRODUCTS
+    function filterProducts(query) {
+
+        const cards = document.querySelectorAll(".ae-product-card");
+        const categories = document.querySelectorAll(".ae-product-category");
+
+        const normalizedQuery = normalize(query);
+        const queryWords = normalizedQuery.split(" ").filter(Boolean);
+
+        let found = 0;
+
+        cards.forEach(card => {
+
+            const section = card.closest(".ae-product-category");
+            const categoryId = section?.id || "";
+
+            const categoryName =
+                section?.querySelector(".ae-category-banner-overlay h2")
+                    ?.textContent || "";
+
+            const searchableText = normalize([
+                card.dataset.id,
+                card.dataset.name,
+                card.dataset.keywords,
+                card.textContent,
+                categoryName
+            ].join(" "));
+
+            const productWords = searchableText.split(" ");
+
+            // Include synonyms for every search word
+            const matchesWord = word => {
+
+                const alternatives = [
+                    word,
+                    ...(synonyms[word] || [])
+                ];
+
+                return alternatives.some(alternative => {
+
+                    const alternativeWords = normalize(alternative).split(" ");
+
+                    return alternativeWords.every(alt =>
+                        productWords.some(productWord =>
+                            similarWord(alt, productWord)
+                        )
+                    );
+                });
+            };
+
+            // Recognize full category searches
+            const categoryTerms = categoryAliases[categoryId] || [];
+
+            const categoryMatch = categoryTerms.some(term =>
+                normalize(term) === normalizedQuery
+            );
+
+            // Every search word must match
+            const wordsMatch = queryWords.every(matchesWord);
+
+            const matches = !normalizedQuery || categoryMatch || wordsMatch;
+
+            card.style.display = matches ? "" : "none";
+
+            if (matches) found++;
+
+        });
+
+        // Hide categories with no matching products
+        categories.forEach(category => {
+
+            const categoryCards = category.querySelectorAll(".ae-product-card");
+
+            const hasMatches = Array.from(categoryCards).some(
+                card => card.style.display !== "none"
+            );
+
+            category.style.display = hasMatches ? "" : "none";
+
+        });
+
+        // Update search message
+        if (searchStatus) {
+
+            searchStatus.style.display = normalizedQuery ? "block" : "none";
+
+            searchStatus.textContent = normalizedQuery
+                ? found > 0
+                    ? `${found} product(s) found for "${query}"`
+                    : `No products found for "${query}".`
+                : "";
+
+        }
+
+        return found;
+    }
+
+    // 6. LOAD SEARCH FROM URL
+    const params = new URLSearchParams(window.location.search);
+    const initialQuery = params.get("search") || "";
+
+    if (initialQuery) {
+        searchInput.value = initialQuery;
+        filterProducts(initialQuery);
+    }
+
+    // 7. HANDLE NEW SEARCHES
+    if (searchForm) {
+
+        searchForm.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            const query = searchInput.value.trim();
+
+            const url = query
+                ? "shop.html?search=" + encodeURIComponent(query)
+                : "shop.html";
+
+            window.location.href = url;
+
+        });
+    }
+
+});
+
+
+
+          
+
 </script>
 </body>
 </html>

@@ -1726,9 +1726,28 @@ document.addEventListener("DOMContentLoaded", function () {
             card.dataset.name
         ).toLowerCase();
 
-        const matches = searchWords.every(word =>
-            searchableText.includes(word)
-        );
+      const matches = searchWords.every(word => {
+
+    if (searchableText.includes(word)) return true;
+
+    const productWords = searchableText.split(/\s+/);
+
+    return productWords.some(productWord => {
+
+        if (word.length < 4 || productWord.length < 4) return false;
+
+        let differences = 0;
+        let maxLength = Math.max(word.length, productWord.length);
+
+        for (let i = 0; i < maxLength; i++) {
+            if (word[i] !== productWord[i]) differences++;
+        }
+
+        return differences <= 1;
+
+    });
+
+});
 
         card.style.display = matches ? "" : "none";
 
@@ -1858,7 +1877,7 @@ document.querySelectorAll(".ae-shop-category").forEach(button => {
     });
 
 });
-
+}); // Close first DOMContentLoaded
 
 // =====================================================
 // AMYSA EMPIRE - SHOP CART FUNCTIONALITY

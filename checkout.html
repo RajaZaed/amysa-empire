@@ -299,15 +299,15 @@
                         id="placeOrderBtn"
                         class="ae-place-order-btn">
 
-                        <i class="fa-brands fa-whatsapp"></i>
-                        PLACE ORDER ON WHATSAPP
+                        <i class="fa-solid fa-envelope"></i>
+CONFIRM ORDER
 
                     </button>
 
 
                     <p class="ae-secure-note">
                         <i class="fa-solid fa-shield-halved"></i>
-                        Your order details will be prepared for WhatsApp.
+                        Your order details will be sent securely to our team.
                     </p>
 
 
@@ -332,13 +332,18 @@
         </footer>
 
     </main>
-
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
     <!-- CHECKOUT JAVASCRIPT -->
     <script>
 
 document.addEventListener("DOMContentLoaded", function () {
 
+    emailjs.init({
+        publicKey: "AYxzAB07pem5wypXs"
+    });
+
+    // Your existing code continues here
     // =========================================
     // SETTINGS
     // =========================================
@@ -830,18 +835,86 @@ const delivery = deliveryLocation === "inside-lahore"
 
 
         // OPEN WHATSAPP
+// 0987654321 zaid
+    //     const whatsappURL =
+    //         "https://wa.me/" +
+    //         WHATSAPP_NUMBER +
+    //         "?text=" +
+    //         encodeURIComponent(message);
 
-        const whatsappURL =
-            "https://wa.me/" +
-            WHATSAPP_NUMBER +
-            "?text=" +
-            encodeURIComponent(message);
+    //     window.open(whatsappURL, "_blank");
 
-        window.open(whatsappURL, "_blank");
+    // });
 
-    });
+    // SEND ORDER THROUGH EMAILJS
 
+const productsList = cart.map(function (product, index) {
 
+    const quantity = Number(product.quantity) || 0;
+    const price = Number(product.price) || 0;
+
+    return `
+${index + 1}. ${product.name}
+Category: ${product.category}
+Quantity: ${quantity}
+Unit Price: ${formatPrice(price)}
+Total: ${formatPrice(quantity * price)}
+`;
+
+}).join("\n");
+
+const orderID = "AE-" + Date.now();
+
+const paymentStatus = orderTotals.advanceAmount > 0
+    ? "Awaiting payment details and confirmation"
+    : "Cash on Delivery";
+
+const templateParams = {
+    order_id: orderID,
+    customer_name: customerName,
+    customer_phone: customerPhone,
+    delivery_location: customerCity === "inside-lahore"
+        ? "Inside Lahore City"
+        : "Outside Lahore City",
+    customer_area: customerArea,
+    customer_address: customerAddress || "Not provided",
+    products: productsList,
+    subtotal: formatPrice(orderTotals.productsSubtotal),
+    delivery_charges: formatPrice(orderTotals.delivery),
+    grand_total: formatPrice(orderTotals.grandTotal),
+    advance_payment: formatPrice(orderTotals.advanceAmount),
+    cash_on_delivery: formatPrice(orderTotals.codAmount),
+    payment_method: selectedPayment,
+    payment_status: paymentStatus,
+    order_date: orderDate
+};
+
+placeOrderBtn.disabled = true;
+placeOrderBtn.textContent = "SENDING ORDER...";
+
+emailjs.send(
+    "service_kbheooq",
+    "template_locm8ze",
+    templateParams
+).then(function () {
+
+    alert("Your order has been placed successfully!");
+
+    localStorage.removeItem("amysaCart");
+
+    window.location.href = "shop.html";
+
+}).catch(function (error) {
+
+    console.error("EmailJS Error:", error);
+
+    alert("Sorry! Your order could not be sent. Please try again.");
+
+    placeOrderBtn.disabled = false;
+    placeOrderBtn.textContent = "PLACE ORDER";
+
+});
+ });
     // =========================================
     // INITIAL PAGE LOAD
     // =========================================
